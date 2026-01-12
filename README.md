@@ -141,9 +141,135 @@ Commercial revenue scaling
 
 Hardware independence
 
-Long-term sustainability└── docs/
+Long-term sustainability
+└── docs/
+    ├── sustainability-model.md            ## Status Revenue Sustainability Doctrine (2026–2035)
+
+The Status Ad Splicing Engine is designed to fund the network indefinitely without increasing user burden, device cost, or cognitive load.
+
+Revenue sustainability is achieved through distribution, not extraction.
+
+Key principles:
+
+Ads subsidize access, never gate it
+
+Middle-density zones carry the financial load
+
+Commercial venues fund residential access
+
+No dependency on foreign ad exchanges
+
+No surveillance-based monetization
+
+The system is designed to remain solvent even if:
+
+30–40% of advertisers exit
+
+Hardware prices spike
+
+Governments impose ad regulations   
     ├── splicing-model.md
-    ├── zone-density-rules.md
-    ├── time-based-loading.md
-    ├── ad-surfaces.md
-    └── compliance-boundaries.md
+    ├── zone-density-rules.md              ## Zone-Based Ad Density Control
+
+Ad density is dynamically controlled by location, economic zone, and environment type.
+
+Zones:
+
+Low-Income / Residential
+
+Minimal density
+
+Community services
+
+Education and public interest ads
+
+Middle Zones
+
+Highest density
+
+Primary subsidy engine
+
+Retail, telecom, consumer brands
+
+Commercial / Entertainment Venues
+
+Premium placements
+
+High CPM environments
+
+Gambling, gaming, nightlife integrations
+    ├── time-based-loading.md             ## Temporal Monetization Control
+
+Ad intensity follows human rhythm, not exploitation.
+
+Time rules:
+
+Daytime (6AM–4:30PM): low density
+
+Peak hours (4:30PM–11PM): high density
+
+Late night: reduced load
+
+Emergency mode: zero commercial ads
+
+Special events (sports, elections, festivals) temporarily override schedules with pre-approved rulesets.
+
+This ensures:
+
+Broadcast safety
+
+Government compliance
+
+User trust retention
+    ├── data-surface-contract.md            ## Status does not sell raw user data.
+
+Only aggregated, anonymized, and non-identifiable insights may exit the system.
+
+Allowed surfaces:
+
+Viewership trends
+
+Time-of-day usage
+
+Zone-level engagement
+
+Content interaction heatmaps
+
+Prohibited surfaces:
+
+Individual behavior tracking
+
+Identity-linked data
+
+Biometric or device fingerprinting
+
+Cross-platform surveillance
+     └── compliance-boundaries.md              ## Broadcast, Government & Legal Safety Envelope
+
+The Ad Splicing Engine is designed to operate safely across:
+
+Free-to-air TV (TVJ, national stations)
+
+Public screens
+
+Schools and civic buildings
+
+Low-income residential zones
+
+Hard boundaries:
+
+No political persuasion targeting
+
+No financial manipulation
+
+No addiction loops
+
+No child-directed behavioral ads
+
+Compliance modes can be toggled by:
+
+National broadcaster
+
+Emergency authority
+
+Education ministry
