@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YardFlex Publisher Console</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui;background:#071018;color:#eaf2f7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 5% 0,#123d43,transparent 60%),#071018}.wrap{max-width:1180px;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:.12em;color:#8ce2d6}.muted{color:#92a9b6}.panel{background:#0d1b26;border:1px solid #29404d;border-radius:18px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#10232e;border:1px solid #294451;border-radius:14px;padding:16px}.metric strong{font-size:28px;display:block;margin-top:7px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:grid;gap:7px;flex:1;min-width:180px}label{font-size:12px;color:#a8bbc6}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #35515f;background:#07141d;color:#eff7fa}button{padding:12px 16px;border:0;border-radius:10px;background:#0c9c94;color:#041619;font-weight:750;cursor:pointer}button.secondary{background:#203844;color:#eaf2f7}button:disabled{opacity:.5;cursor:not-allowed}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #243b48;vertical-align:top}th{color:#8fadb9;font-weight:650}.pill{display:inline-block;border:1px solid #3c5864;border-radius:999px;padding:3px 8px;font-size:11px}.notice{border:1px solid #6b5732;background:#251f13;color:#f0d89d;border-radius:12px;padding:13px;line-height:1.5}.hidden{display:none!important}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:30px 0 8px}h2{font-size:18px;margin:0 0 14px}.small{font-size:12px}.status{min-height:20px;margin-top:10px;color:#a6d9d1}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.wrap{padding:16px}table{min-width:580px}.tablewrap{overflow:auto}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand">YARDFLEX · PUBLISHER CONTROL</div><span class="pill">PRE-LAUNCH</span></div>
+<h1>Advertising revenue, under one roof.</h1><p class="muted">Manage publisher partners, websites, apps, placements and verified earnings across connected projects.</p>
+<div class="notice">This is the owner control plane. Google or another approved partner must approve each property and placement before live ads can run. Earnings shown here come from partner reports—not estimated clicks or fabricated traffic.</div>
+<section id="login" class="panel"><h2>Administrator sign-in</h2><form id="loginForm" class="row"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><button>Sign in</button></form><div id="loginStatus" class="status"></div><p class="muted small">Access requires an approved YardFlex administrator profile. Credentials are sent directly to this project's Supabase Auth endpoint and are not stored by the advertising platform.</p></section>
+<section id="dashboard" class="hidden">
+<div class="top"><h2>Platform overview</h2><button class="secondary" id="logout">Sign out</button></div>
+<div class="grid" id="metrics"></div>
+<div class="split">
+<section class="panel"><h2>Publisher partners</h2><div class="tablewrap"><table><thead><tr><th>Partner</th><th>Type</th><th>Status</th></tr></thead><tbody id="partners"></tbody></table></div></section>
+<section class="panel"><h2>Registered properties</h2><div class="tablewrap"><table><thead><tr><th>Property</th><th>Type</th><th>Status</th></tr></thead><tbody id="properties"></tbody></table></div></section>
+</div>
+<section class="panel"><h2>Register a website or app</h2><form id="propertyForm" class="row">
+<div class="field"><label>Property key</label><input name="property_key" placeholder="my-product-web" required></div>
+<div class="field"><label>Display name</label><input name="display_name" placeholder="Product website" required></div>
+<div class="field"><label>Type</label><select name="property_type"><option value="website">Website</option><option value="android_app">Android app</option><option value="ios_app">iOS app</option><option value="video">Video</option><option value="game">Game</option><option value="other">Other</option></select></div>
+<div class="field"><label>Website origin / store listing</label><input name="canonical_origin" placeholder="https://example.com"></div>
+<button>Register property</button></form><div id="propertyStatus" class="status"></div></section>
+<section class="panel"><h2>Create an ad placement</h2><form id="placementForm" class="row">
+<div class="field"><label>Property</label><select name="property_id" id="propertySelect" required></select></div>
+<div class="field"><label>Placement key</label><input name="placement_key" placeholder="homepage-top-banner" required></div>
+<div class="field"><label>Display name</label><input name="display_name" placeholder="Homepage banner" required></div>
+<div class="field"><label>Format</label><select name="surface_type"><option value="banner">Banner</option><option value="in_content">In-content</option><option value="native">Native</option><option value="video">Video</option><option value="rewarded">Rewarded</option><option value="interstitial">Interstitial</option><option value="environmental">Environmental / spliced</option></select></div>
+<button>Create draft</button></form><div id="placementStatus" class="status"></div></section>
+<div class="split">
+<section class="panel"><h2>Ad placements</h2><div class="tablewrap"><table><thead><tr><th>Placement</th><th>Provider</th><th>Status</th></tr></thead><tbody id="placements"></tbody></table></div></section>
+<section class="panel"><h2>Project installations</h2><div class="tablewrap"><table><thead><tr><th>Project</th><th>Environment</th><th>Status</th></tr></thead><tbody id="installations"></tbody></table></div></section>
+</div>
+<section class="panel"><h2>Revenue ledger</h2><p class="muted small">Daily partner-reported earnings, finalized amounts and payment states. Zero rows means no partner earnings have been imported yet.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Partner</th><th>Impressions</th><th>Clicks</th><th>Estimated</th><th>Finalized</th><th>Payment</th></tr></thead><tbody id="revenue"></tbody></table></div></section>
+</section>
+</div>
+<script>
+const BASE="__SUPABASE_URL__";
+const KEY="__SUPABASE_ANON_KEY__";
+let accessToken=null, state=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path,options={}) {
+ const response=await fetch(BASE+"/functions/v1/yardflex-ad-platform"+path,{...options,headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+accessToken,...(options.headers||{})}});
+ const body=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(body.error||("Request failed: "+response.status));
+ return body;
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault(); $("loginStatus").textContent="Signing in…";
+ try {
+  const response=await fetch(BASE+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({email:$("email").value,password:$("password").value})});
+  const data=await response.json(); if(!response.ok) throw new Error(data.msg||data.message||"Sign-in failed");
+  accessToken=data.access_token; await refresh();
+  $("login").classList.add("hidden"); $("dashboard").classList.remove("hidden"); $("password").value="";
+ } catch(err){$("loginStatus").textContent=err.message;accessToken=null;}
+});
+$("logout").addEventListener("click",()=>{accessToken=null;state=null;$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");$("loginStatus").textContent="Signed out.";});
+function rows(id,items,render,empty="No records yet."){$(id).innerHTML=items.length?items.map(render).join(""):'<tr><td colspan="8" class="muted">'+empty+'</td></tr>';}
+async function refresh(){
+ state=await api("/v1/admin/overview");
+ const s=state.summary;
+ $("metrics").innerHTML=[
+ ["Partners",s.partner_count,s.connected_partners+" connected"],
+ ["Properties",s.property_count,s.live_properties+" live"],
+ ["Placements",s.placement_count,s.live_placements+" live"],
+ ["Finalized earnings",Number(s.finalized_earnings).toFixed(2),"Partner-reported"]
+ ].map(x=>'<div class="metric"><span class="muted small">'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong><span class="muted small">'+esc(x[2])+'</span></div>').join("");
+ rows("partners",state.partners,p=>'<tr><td>'+esc(p.display_name)+'</td><td>'+esc(p.partner_type)+'</td><td><span class="pill">'+esc(p.status)+'</span></td></tr>');
+ rows("properties",state.properties,p=>'<tr><td>'+esc(p.display_name)+'</td><td>'+esc(p.property_type)+'</td><td><span class="pill">'+esc(p.status)+'</span></td></tr>');
+ rows("placements",state.placements,p=>'<tr><td>'+esc(p.display_name)+'</td><td>'+esc(p.provider_key)+'</td><td><span class="pill">'+esc(p.status)+'</span></td></tr>');
+ rows("installations",state.installations,p=>'<tr><td>'+esc(p.project_name)+'</td><td>'+esc(p.environment)+'</td><td><span class="pill">'+esc(p.status)+'</span></td></tr>');
+ const partners=Object.fromEntries(state.partners.map(p=>[p.id,p.display_name]));
+ rows("revenue",state.revenue,r=>'<tr><td>'+esc(r.report_date)+'</td><td>'+esc(partners[r.partner_id]||r.partner_id)+'</td><td>'+esc(r.impressions)+'</td><td>'+esc(r.clicks)+'</td><td>'+esc(r.currency_code)+' '+Number(r.estimated_earnings).toFixed(2)+'</td><td>'+esc(r.currency_code)+' '+Number(r.finalized_earnings).toFixed(2)+'</td><td>'+esc(r.payment_status)+'</td></tr>');
+ $("propertySelect").innerHTML=state.properties.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.display_name)+' ('+esc(p.status)+')</option>').join("");
+}
+$("propertyForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target);const body=Object.fromEntries(f.entries());body.country_codes=["JM"];body.status="preparing";
+ try{await api("/v1/admin/properties",{method:"POST",body:JSON.stringify(body)});$("propertyStatus").textContent="Property registered in preparing state.";e.target.reset();await refresh();}
+ catch(err){$("propertyStatus").textContent=err.message;}
+});
+$("placementForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target);const body=Object.fromEntries(f.entries());body.status="draft";body.provider_key="google-adsense";body.is_personalized=false;body.child_directed=false;body.emergency_suppressed=true;
+ try{await api("/v1/admin/placements",{method:"POST",body:JSON.stringify(body)});$("placementStatus").textContent="Draft placement created. It cannot serve ads until the property and partner are approved.";e.target.reset();await refresh();}
+ catch(err){$("placementStatus").textContent=err.message;}
+});
+</script></body></html>
